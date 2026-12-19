@@ -48,3 +48,4 @@ mkdocs serve -a 127.0.0.1:8001
 В Jenkins: **New Item → Pipeline → Pipeline script from SCM**. Нужен агент с `python3`.
 
 После скачивания распакуй архив и открывай `index.html` (или `mkdocs serve`). В `mkdocs.yml` стоит `use_directory_urls: false`, чтобы страницы работали из файлов, а не только с HTTP-сервера.
+
