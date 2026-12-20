@@ -39,10 +39,19 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sshagent(credentials: ['student2-ssh-key']) {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'student2-password',
+                        usernameVariable: 'SSH_USER',
+                        passwordVariable: 'SSH_PASSWORD'
+                    )
+                ]) {
                     sh '''
-                        ssh -o StrictHostKeyChecking=yes \
-                            student2@148.253.209.181 \
+                        export SSHPASS="$SSH_PASSWORD"
+
+                        sshpass -e ssh \
+                            -o StrictHostKeyChecking=yes \
+                            "$SSH_USER@148.253.209.181" \
                             "cd /opt/students/student2/app && ./deploy.sh"
                     '''
                 }
