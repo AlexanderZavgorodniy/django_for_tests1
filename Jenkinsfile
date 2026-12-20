@@ -2,6 +2,11 @@
 pipeline {
     agent any
 
+    options {
+        disableConcurrentBuilds()
+    }
+
+
     stages {
         stage('Install dependencies') {
             steps {
@@ -31,5 +36,18 @@ pipeline {
                 archiveArtifacts artifacts: 'docs-site.zip'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                sshagent(credentials: ['student2-ssh-key']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=yes \
+                            student2@148.253.209.181 \
+                            "cd /opt/students/student2/app && ./deploy.sh"
+                    '''
+                }
+            }
+        }
+
     }
 }
